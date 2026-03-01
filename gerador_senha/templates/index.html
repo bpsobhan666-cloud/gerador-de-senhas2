@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gerador de Senha</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Gerador de Senhas</h1>
+
+        <form method="POST">
+            <input type="number" name="tamanho" placeholder="Tamanho da senha" required min="4">
+            <button type="submit">Gerar Senha</button>
+        </form>
+
+        {% if senha %}
+            <div class="resultado">
+                <p id="senha">{{ senha }}</p>
+                <button onclick="copiar()">Copiar</button>
+            </div>
+        {% endif %}
+    </div>
+
+<script>
+function copiar() {
+    var texto = document.getElementById("senha").innerText;
+    navigator.clipboard.writeText(texto);
+    alert("Senha copiada!");
+}
+</script>
+
+</body>
+</html>
